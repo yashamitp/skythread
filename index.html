@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#053e9f">
+  <title>Skythread</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23053991'/%3E%3Cpath d='M20 1 Q22 18 37 20 Q22 22 20 39 Q18 22 3 20 Q18 18 20 1' fill='%23ffdb80'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/cover.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="menu">
+  <svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+    <defs>
+      <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q17.7 14.5 30 16Q17.7 17.5 16 32Q14.3 17.5 2 16Q14.3 14.5 16 0"/></symbol>
+      <symbol id="hearts" viewBox="0 0 24 24"><path d="M12 21C9 18 1.8 13 1.8 7.9A5.5 5.5 0 0 1 12 5.1A5.5 5.5 0 0 1 22.2 7.9C22.2 13 15 18 12 21Z"/><path stroke="#fff" opacity=".85" d="M5 8Q5 6 7 6"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="music" viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.5V15M9 9l11-2.5"/><g fill="currentColor"><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/></g></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9H6L11 4.5V19.5L6 15H3Z"/><path d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3L21 12L6 21Z"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M2 5Q6 3 12 6Q18 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path d="M12 3L4 14H11L9 21L20 10H13L16 3Z" fill="currentColor"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6V12L16 14"/></symbol>
+      <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 4H18Q18 15 12 15Q6 15 6 4ZM6 6H2Q2 12 8 12M18 6H22Q22 12 16 12M12 15V20M8 20H16"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+      <symbol id="crest" viewBox="0 0 320 60">
+        <path stroke="currentColor" stroke-width="1.5" d="M6 38H58Q70 38 70 32Q70 26 64 27Q60 28 61 31M48 44H107Q119 44 119 38Q119 33 114 33Q110 34 111 37M78 38H104C100 31 108 24 115 27C117 11 142 12 141 27C141 36 130 36 130 30Q130 27 133 28M120 50H147M138 39H152M188 27Q191 26 191 30C191 35 181 36 180 27C180 11 203 10 207 27C214 25 221 32 217 38H243M169 39H183M174 50H201M209 37Q210 33 206 33Q201 33 201 38Q201 44 213 44H271M259 31Q261 26 254 27C246 28 248 38 261 38H314"/>
+        <g stroke="none" fill="currentColor">
+          <path d="M160 0Q162 24 177 28Q162 31 160 56Q158 31 143 28Q158 24 160 0ZM99 15L101 20L106 22L101 24L99 29L97 24L92 22L97 20ZM223 15L225 20L230 22L225 24L223 29L221 24L216 22L221 20Z"/>
+          <circle cx="4" cy="38" r="2.5"/><circle cx="316" cy="38" r="2.5"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <canvas id="world" aria-label="Skythread game field"></canvas>
+  <main id="menu">
+    <img class="cover" alt="" src="assets/cover.png" fetchpriority="high">
+    <div id="glints" aria-hidden="true"></div>
+    <section class="brand" aria-label="Main menu">
+      <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+      <h1><span>S</span>kythread</h1>
+      <svg class="thread" viewBox="0 0 480 55" aria-hidden="true">
+        <path d="M2 28C134 -14 283 69 395 28C442 11 385 -6 382 18Q379 43 459 31" />
+        <path d="M38 31Q74 24 133 33M257 46Q311 58 356 47"/>
+        <use href="#star" x="437" y="10" width="38" height="38"/>
+        <use href="#star" x="25" y="15" width="17" height="17"/>
+      </svg>
+      <button class="primary" data-action="start"><svg><use href="#play"/></svg>Play</button>
+      <button class="secondary" data-action="help"><svg><use href="#book"/></svg>How to play</button>
+      <div id="menuBest" class="eyebrow" hidden><svg><use href="#trophy"/></svg>Best <span></span></div>
+    </section>
+  </main>
+
+  <aside id="hud" hidden>
+    <div id="flight">
+      <div id="vitals">
+        <div id="life"><svg><use href="#hearts"/></svg><svg><use href="#hearts"/></svg><svg><use href="#hearts"/></svg></div>
+        <div id="points"><span class="eyebrow">Score</span><b id="score">0</b></div>
+      </div>
+      <div id="objective">
+        <div id="chapter" class="eyebrow"></div>
+        <div id="progress">
+          <svg class="gold"><use href="#star"/></svg>
+          <b id="count"></b><span id="quota"></span>
+          <div id="timer"><svg><use href="#clock"/></svg><b id="time"></b></div>
+        </div>
+      </div>
+    </div>
+    <div id="hint">Circle stars, then cross your trail</div>
+    <button id="boost" data-action="dash" aria-label="Dash" tabindex="-1">
+      <svg><use href="#bolt"/></svg>
+      <span class="eyebrow">Dash</span>
+      <span class="bar"><i></i></span><kbd>Space</kbd>
+    </button>
+  </aside>
+
+  <section id="status" class="overlay" hidden aria-labelledby="statusTitle">
+    <div class="sheet">
+      <svg class="crest"><use href="#crest"/></svg>
+      <div id="chapterLabel" class="eyebrow gold"></div>
+      <h2 id="statusTitle"></h2>
+      <p id="reason"></p>
+      <div id="results">
+        <div><span class="eyebrow">Score</span><b id="total"></b></div>
+        <div><span class="eyebrow">Best loop</span><b id="combo"></b></div>
+        <div><span class="eyebrow">Best score</span><b id="best"></b></div>
+      </div>
+      <button class="primary" id="advance"><svg><use href="#play"/></svg><span></span></button>
+      <button data-action="restart" class="secondary" id="retry">Restart run</button>
+      <div class="links">
+        <button class="small" data-action="help">How to play</button>
+        <button class="small" data-action="menu">Main menu</button>
+      </div>
+    </div>
+  </section>
+
+  <nav id="controls" aria-label="Game controls">
+    <button class="round" data-action="music" title="Music" aria-label="Music" aria-pressed="true"><svg><use href="#music"/></svg></button>
+    <button class="round" data-action="sound" title="Sound effects" aria-label="Sound effects" aria-pressed="true"><svg><use href="#sound"/></svg></button>
+    <button class="round" data-action="fullscreen" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+    <button class="round" data-action="pause" title="Pause (P)" aria-label="Pause" hidden><svg><use href="#pause"/></svg></button>
+  </nav>
+
+  <dialog id="help" aria-labelledby="helpTitle">
+    <button class="round" data-action="close" aria-label="Close instructions" title="Close"><svg><use href="#close"/></svg></button>
+    <h2 id="helpTitle">How to play</h2>
+    <p>Meet the star goal before time runs out. Clear all five stages to win.</p>
+    <svg class="diagram" viewBox="0 0 400 108" aria-label="A curved trail passes around two stars and crosses itself.">
+      <path stroke-width="2" stroke="#ffffff75" d="M12 91C157 98 267 6 157 9C68 11 90 101 180 97C235 95 306 58 365 35"/><path class="orbit" d="M12 91C157 98 267 6 157 9C68 11 90 101 180 97C235 95 306 58 365 35"/>
+      <path d="M352 26L382 30L362 53L364 36Z" fill="currentColor"/>
+      <use href="#star" x="111" y="27" width="32" height="32"/>
+      <use href="#star" x="148" y="19" width="39" height="39"/>
+      <circle cx="118" cy="78" r="9" stroke="currentColor"/>
+      <g transform="translate(280 14)" stroke="#ffb5a3" stroke-width="1.5">
+        <path d="M0 -13L3 -7L9 -10L7 -3L14 0L7 3L10 10L3 7L0 14L-3 7L-10 10L-7 3L-14 0L-7 -3L-10 -10L-3 -7Z" fill="#ea392e"/>
+      </g>
+      <path d="M316 80H330C330 90 316 90 316 100H330C330 90 316 90 316 80Z" stroke-width="2.5" stroke="#66fffb"/>
+    </svg>
+    <ul>
+      <li><strong>Steer</strong> with the mouse, WASD, arrow keys or a finger.</li>
+      <li><strong>Circle stars</strong> and cross your trail to catch them. Loop several for bonus points.</li>
+      <li><strong class="red">Avoid red mines</strong> or loop them to destroy them. Trap a star and mine together for a <strong>Sunburst</strong> that clears nearby mines.</li>
+      <li><strong class="cyan">Catch an hourglass</strong> for 5 extra seconds.</li>
+      <li><strong>Dash</strong> through danger with a click, Space or the Dash button. Recharges in 3 seconds.</li>
+    </ul>
+    <button class="primary" data-action="close">Got it</button>
+    <div class="keys"><kbd>P</kbd> Pause <kbd>R</kbd> Restart run</div>
+  </dialog>
+  <script src="ui.js"></script>
+  <script src="audio.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
+
